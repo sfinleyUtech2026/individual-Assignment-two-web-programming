@@ -1,0 +1,309 @@
+:root {
+  --text: #f3eeff;
+  --purple: #6d28d9;
+  --pink: #c026d3;
+  --cyan: #22d3ee;
+  --error: #ff9bb5;
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --violet: #a855f7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(body, h1, h2, h3, p, ul) {
+  margin: 0;
+}
+
+/* Phone background first; the desktop image is set at 600px and up below */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--text);
+  background-color: #050520;
+  background-image: url("../assets/background-mobile.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  padding: 8px 16px;
+  background: #050520;
+  color: var(--text);
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+:is(a, button, input):focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--cyan);
+}
+
+/* Gradient text (both class spellings used in the HTML) */
+:is(.gradienttext, .gradient-text) {
+  background: linear-gradient(90deg, var(--cyan), rgba(176, 38, 255),  magenta);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+header {
+  padding: 16px clamp(16px, 5vw, 48px) 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Navigation bar */
+.navigation {
+  width: fit-content;
+  margin: 16px auto;
+  padding: 8px 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.navigation ul {
+  display: flex;
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a {
+  padding-bottom: 2px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navigation a:hover,
+.activelink {
+  border-bottom: 2px solid var(--cyan);
+}
+
+main {
+  flex: 1;
+  width: min(100% - 32px, 960px);
+  margin-inline: auto;
+  padding-block: 32px;
+}
+
+footer {
+  padding: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Headings */
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+/* Landing page */
+.mainregister {
+  padding-block: 48px;
+  text-align: center;
+}
+
+.mainregister p {
+  margin-block: 16px 32px;
+}
+
+section.details h2 {
+  margin-bottom: 16px;
+}
+
+ul.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(224px, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Glass boxes: cards, the form and the ticket */
+.card,
+.form-card,
+.ticket {
+  padding: 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  border: none;
+  border-radius: 999px;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.2);
+}
+
+/* Registration form */
+.form-card {
+  max-width: 512px;
+  margin: 32px auto;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+input[type="file"] {
+  width: 100%;
+  color: var(--text);
+}
+
+.hint {
+  font-size: 0.9rem;
+}
+
+.error {
+  min-height: 1.4em;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+/* Ticket page */
+.banner {
+  text-align: center;
+}
+
+.ticket {
+  display: flow-root;
+  max-width: 448px;
+  margin: 32px auto;
+}
+
+.ticket-serial {
+  float: right;
+  font-weight: 700;
+}
+
+.ticket-photo {
+  float: left;
+  width: 96px;
+  height: 96px;
+  margin: 16px 16px 8px 0;
+  border: 2px solid var(--glass-border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ticket-name {
+  margin-top: 16px;
+  font-size: 1.4rem;
+}
+
+.float-field {
+  position: relative;
+  --line: rgba(255, 255, 255, 0.3);
+  --glow: transparent;
+}
+
+/* Hovering or typing lights the line purple */
+.float-field:is(:hover, :focus-within) {
+  --line: var(--violet);
+  --glow: var(--violet);
+}
+
+/* A failed check turns the line pink (keep this rule after the one above) */
+.float-field:has([aria-invalid="true"]) {
+  --line: var(--error);
+  --glow: var(--error);
+}
+
+/* The input is just text with a line underneath */
+.float-field input {
+  width: 100%;
+  padding: 24px 0 8px;            /* top space is where the label floats to */
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 6px 10px -6px var(--glow);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Stronger glow while typing (replaces the outline) */
+.float-field input:focus {
+  outline: none;
+  box-shadow: 0 8px 14px -6px var(--glow);
+}
+
+/* The label starts inside the input and acts as the placeholder */
+.float-field label {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  margin: 0;
+  font-weight: 400;
+  color: rgba(243, 238, 255, 0.7);
+  transform-origin: left top;
+  pointer-events: none;           /* clicks go through to the input */
+  transition: transform 0.25s, color 0.25s;
+}
+
+/* It floats up when the field is clicked or already has text */
+.float-field:focus-within label,
+.float-field:has(input:not(:placeholder-shown)) label {
+  transform: translateY(-22px) scale(0.8);
+  color: var(--violet);
+}
+
+/* Hide the example text until the field is clicked, so it doesn't overlap the label */
+.float-field input::placeholder {
+  color: transparent;
+}
+
+.float-field input:focus::placeholder {
+  color: rgba(243, 238, 255, 0.5);
+}
+
+/* Tablet and desktop (600px and up): wide background image */
+@media (min-width: 600px) {
+  body {
+    background-image: url("../Assests/background-desktop.png");
+  }
+}
